@@ -5,8 +5,10 @@ as an intake and approved at both stages by the sample approvers, and the databa
 import ast
 import importlib.util
 import itertools
+import os
 import re
 import sys
+import time
 import types
 from pathlib import Path
 
@@ -24,11 +26,19 @@ def loader():
     saved = {name: sys.modules.get(name) for name in stubs}
     sys.modules.update(stubs)
     try:
+        # The loader counts its time budget from the container's start; a long CI session would
+        # otherwise have used it up before these tests run.
+        saved_started = os.environ.get("INTAKE_SEED_STARTED_AT")
+        os.environ["INTAKE_SEED_STARTED_AT"] = str(time.time())
         spec = importlib.util.spec_from_file_location("livestock_sample_loader", SEED / "load_sample_data.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         yield module
     finally:
+        if saved_started is None:
+            os.environ.pop("INTAKE_SEED_STARTED_AT", None)
+        else:
+            os.environ["INTAKE_SEED_STARTED_AT"] = saved_started
         for name, module in saved.items():
             if module is None:
                 sys.modules.pop(name, None)
