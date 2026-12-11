@@ -34,7 +34,7 @@ connectorDefinitions:
       webhook_secret_from: {secret: farmer-search-response-websub-v1, key: hmac-secret, generate: true}
       source_config:
         hub_url: http://commons-services-websub.commons.svc.cluster.local
-        callback_url: http://livestock-connector-api.livestock.svc.cluster.local/webhook/by-slug/farmer-registry-search-response-v1
+        callback_url: http://livestock-connector-api.livestock.svc.cluster.local:80/webhook/by-slug/farmer-registry-search-response-v1
         topics: [farmer-registry.search-response.livestock.v1]
         websub_content_envelope: true
         sign_registry_payload: false
