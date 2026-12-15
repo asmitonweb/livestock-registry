@@ -14,7 +14,6 @@ from ..services import G2PRegisterDomainServiceAnimal
 from .enums import (
     AnimalStateEnum, GenderEnum, HealthStatusEnum, VaccinationStatusEnum,
 )
-from .intake_parent_link import IntakeParentLinkMixin
 
 
 class G2PAnimal:
@@ -77,7 +76,7 @@ class G2PRegisterHistoryAnimal(G2PRegisterHistory, G2PAnimal):
 
 
 # All Intake Form classes should have the prefix G2PIntakeForm
-class G2PIntakeFormAnimal(IntakeParentLinkMixin, G2PIntakeForm, G2PRegister, G2PAnimal):
+class G2PIntakeFormAnimal(G2PIntakeForm, G2PRegister, G2PAnimal):
     __tablename__ = "g2p_intake_form_animals"
 
     def get_search_text_fields(self) -> str:

@@ -9,7 +9,6 @@ from .audit_snapshot import AuditSnapshotMixin
 
 from .identifier_rules import title_case_label as _label
 from .domain_validation_utils import (
-    ensure_livestock_intake_row,
     compose_farmer_name,
     is_blank,
     parse_date,

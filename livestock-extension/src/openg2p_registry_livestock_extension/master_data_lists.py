@@ -57,15 +57,6 @@ def is_configured() -> bool:
         return False
 
 
-def invalidate() -> None:
-    global _values_by_id, _values_by_attribute, _values_expire_at, _values_loaded
-    _values_by_id = {}
-    _values_by_attribute = {}
-    _values_expire_at = 0.0
-    _values_loaded = False
-    _catalogue_lists.clear()
-
-
 async def _load_values() -> None:
     """Fetch every attribute value once; served from the cache until the TTL."""
     global _values_by_id, _values_by_attribute, _values_expire_at, _values_loaded
@@ -240,23 +231,6 @@ async def geo_label(level_value_id: str | None) -> Optional[str]:
     if label:
         _geo_label_cache[key] = label
     return label
-
-
-async def geo_label_by_suffix(code: str) -> Optional[str]:
-    """Last-resort match of a bare code against the end of every geo value id.
-    Returns a name only when exactly one value ends with the code."""
-    if not code:
-        return None
-    try:
-        index = await _client()._load_geo_index()
-    except Exception as exc:
-        _logger.warning("Master Data geo index unavailable: %s", exc)
-        return None
-    suffix = str(code).strip().lower()
-    matches = [n for vid, n in (index or {}).items() if str(vid).lower().endswith(suffix)]
-    if len(matches) == 1:
-        return matches[0].get("level_value_mnemonic") or None
-    return None
 
 
 async def geo_chain(level_value_id: str | None) -> list[dict[str, Any]]:

@@ -12,7 +12,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..services import G2PRegisterDomainServiceBreeding
 from .enums import BreedingEventTypeEnum, BreedingOutcomeEnum, EventLocationEnum
-from .intake_parent_link import IntakeParentLinkMixin
 
 
 class G2PBreeding:
@@ -57,7 +56,7 @@ class G2PRegisterHistoryBreeding(G2PRegisterHistory, G2PBreeding):
 
 
 # All Intake Form classes should have the prefix G2PIntakeForm
-class G2PIntakeFormBreeding(IntakeParentLinkMixin, G2PIntakeForm, G2PRegister, G2PBreeding):
+class G2PIntakeFormBreeding(G2PIntakeForm, G2PRegister, G2PBreeding):
     __tablename__ = "g2p_intake_form_breedings"
 
     def get_search_text_fields(self) -> str:

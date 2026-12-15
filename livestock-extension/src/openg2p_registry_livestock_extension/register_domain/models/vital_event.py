@@ -14,7 +14,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..services import G2PRegisterDomainServiceVitalEvent
 from .enums import EventLocationEnum, GenderEnum, VitalEventCauseEnum, VitalEventTypeEnum
-from .intake_parent_link import IntakeParentLinkMixin
 
 
 class G2PVitalEvent:
@@ -86,7 +85,7 @@ class G2PRegisterHistoryVitalEvent(G2PRegisterHistory, G2PVitalEvent):
 
 
 # All Intake Form classes should have the prefix G2PIntakeForm
-class G2PIntakeFormVitalEvent(IntakeParentLinkMixin, G2PIntakeForm, G2PRegister, G2PVitalEvent):
+class G2PIntakeFormVitalEvent(G2PIntakeForm, G2PRegister, G2PVitalEvent):
     __tablename__ = "g2p_intake_form_vital_events"
 
     def get_search_text_fields(self) -> str:

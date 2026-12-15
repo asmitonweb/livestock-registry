@@ -17,7 +17,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..services import G2PRegisterDomainServiceRetagging
 from .enums import RetagReasonEnum
-from .intake_parent_link import IntakeParentLinkMixin
 
 
 class G2PRetagging:
@@ -54,7 +53,7 @@ class G2PRegisterHistoryRetagging(G2PRegisterHistory, G2PRetagging):
 
 
 # All Intake Form classes should have the prefix G2PIntakeForm
-class G2PIntakeFormRetagging(IntakeParentLinkMixin, G2PIntakeForm, G2PRegister, G2PRetagging):
+class G2PIntakeFormRetagging(G2PIntakeForm, G2PRegister, G2PRetagging):
     __tablename__ = "g2p_intake_form_retaggings"
 
     def get_search_text_fields(self) -> str:

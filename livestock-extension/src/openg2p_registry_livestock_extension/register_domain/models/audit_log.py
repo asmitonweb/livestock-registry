@@ -15,7 +15,6 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..services import G2PRegisterDomainServiceAuditLog
 from .enums import AuditActionTypeEnum
-from .intake_parent_link import IntakeParentLinkMixin
 
 
 class G2PAuditLog:
@@ -52,7 +51,7 @@ class G2PRegisterHistoryAuditLog(G2PRegisterHistory, G2PAuditLog):
 
 
 # All Intake Form classes should have the prefix G2PIntakeForm
-class G2PIntakeFormAuditLog(IntakeParentLinkMixin, G2PIntakeForm, G2PRegister, G2PAuditLog):
+class G2PIntakeFormAuditLog(G2PIntakeForm, G2PRegister, G2PAuditLog):
     __tablename__ = "g2p_intake_form_audit_logs"
 
     def get_search_text_fields(self) -> str:
